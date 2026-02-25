@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-dossier-black: #0a0a0a;
+  --color-dossier-charcoal: #141414;
+  --color-dossier-smoke: #1e1e1e;
+  --color-dossier-ash: #2a2a2a;
+  --color-dossier-silver: #a0a0a0;
+  --color-dossier-cream: #f5f0e8;
+  --color-dossier-gold: #c9a84c;
+  --color-dossier-red: #b91c1c;
+  --color-dossier-green: #16a34a;
+  --color-dossier-blue: #3b82f6;
+  --color-dossier-amber: #d97706;
+
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --font-size-display: 6rem;
+  --font-size-display--line-height: 1;
+  --font-size-display--letter-spacing: -0.02em;
+
+  --font-size-headline: 3.5rem;
+  --font-size-headline--line-height: 1.1;
+  --font-size-headline--letter-spacing: -0.01em;
+
+  --font-size-metric: 4.5rem;
+  --font-size-metric--line-height: 1;
+  --font-size-metric--letter-spacing: -0.02em;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-dossier-black);
+  color: var(--color-dossier-cream);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgba(201, 168, 76, 0.3);
+  color: var(--color-dossier-cream);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-dossier-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-dossier-ash);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-dossier-silver);
+}
+
+/* Cinematic radial gradient utility */
+.cinematic-gradient {
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    rgba(201, 168, 76, 0.03) 0%,
+    transparent 50%
+  );
+}
+
+/* Glass card base */
+.glass {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: rgba(20, 20, 20, 0.6);
+  border: 1px solid rgba(42, 42, 42, 0.4);
+}

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Instrument_Serif } from "next/font/google";
-import { AuthProvider } from "@/components/providers/auth-provider";
+import { ClerkProvider } from "@clerk/nextjs";
 import "./globals.css";
 
 const inter = Inter({
@@ -36,7 +36,7 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${instrumentSerif.variable} antialiased`}
       >
-        <AuthProvider>{children}</AuthProvider>
+        <ClerkProvider>{children}</ClerkProvider>
       </body>
     </html>
   );

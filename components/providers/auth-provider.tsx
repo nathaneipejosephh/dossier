@@ -1,7 +1,3 @@
-"use client";
-
-import { SessionProvider } from "next-auth/react";
-
-export function AuthProvider({ children }: { children: React.ReactNode }) {
-  return <SessionProvider>{children}</SessionProvider>;
-}
+// Auth is handled by ClerkProvider in app/layout.tsx
+// This file is kept for reference but is no longer used.
+export {};

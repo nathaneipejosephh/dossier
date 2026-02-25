@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useSession, signOut } from "next-auth/react";
+import { useUser, useClerk } from "@clerk/nextjs";
 import Link from "next/link";
 
 export function FloatingNavbar() {
-  const { data: session } = useSession();
+  const { user } = useUser();
+  const { signOut } = useClerk();
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -38,11 +39,11 @@ export function FloatingNavbar() {
         Research
       </Link>
 
-      {session?.user && (
+      {user && (
         <>
           <div className="h-4 w-px bg-dossier-ash/40" />
           <button
-            onClick={() => signOut({ callbackUrl: "/" })}
+            onClick={() => signOut({ redirectUrl: "/" })}
             className="text-sm text-dossier-silver transition-colors hover:text-dossier-cream"
           >
             Sign Out

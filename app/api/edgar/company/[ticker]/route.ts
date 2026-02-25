@@ -1,14 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
+import { auth } from "@clerk/nextjs/server";
 import { fetchCompanyFinancials } from "@/lib/edgar/financials";
 
 export async function GET(
   _request: NextRequest,
   { params }: { params: Promise<{ ticker: string }> }
 ) {
-  const session = await getServerSession(authOptions);
-  if (!session) {
+  const { userId } = await auth();
+  if (!userId) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
@@ -18,8 +17,7 @@ export async function GET(
     const financials = await fetchCompanyFinancials(ticker);
     return NextResponse.json(financials);
   } catch (error) {
-    const message =
-      error instanceof Error ? error.message : "Unknown error";
+    const message = error instanceof Error ? error.message : "Unknown error";
 
     if (message.includes("not found")) {
       return NextResponse.json({ error: message }, { status: 404 });
